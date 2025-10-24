@@ -1,0 +1,235 @@
+### Todo API 테스트 (페이징 및 정렬 포함)
+
+# 1. 모든 Todo 조회 (페이징 기본값)
+GET http://localhost:5248/api/todo
+Accept: application/json
+
+###
+
+# 2. 페이징 테스트 - 첫 번째 페이지 (2개씩)
+GET http://localhost:5248/api/todo?page=1&pageSize=2
+Accept: application/json
+
+###
+
+# 3. 정렬 테스트 - 제목 오름차순
+GET http://localhost:5248/api/todo?page=1&pageSize=5&sortBy=title&sortDirection=asc
+Accept: application/json
+
+###
+
+# 4. 정렬 테스트 - 우선순위 내림차순
+GET http://localhost:5248/api/todo?page=1&pageSize=5&sortBy=priority&sortDirection=desc
+Accept: application/json
+
+###
+
+# 5. 정렬 테스트 - 마감일 오름차순
+GET http://localhost:5248/api/todo?page=1&pageSize=5&sortBy=dueDate&sortDirection=asc
+Accept: application/json
+
+###
+
+# 6. 필터링 + 페이징 테스트
+GET http://localhost:5248/api/todo?category=1&page=1&pageSize=3&sortBy=createdAt&sortDirection=desc
+Accept: application/json
+
+###
+
+# 2. 업무 Todo 생성 (높은 우선순위, 마감일 포함)
+POST http://localhost:5248/api/todo
+Content-Type: application/json
+
+{
+  "title": "프로젝트 보고서 작성",
+  "description": "월간 프로젝트 진행상황 보고서 작성하기",
+  "category": 1,
+  "priority": 3,
+  "dueDate": "2025-10-25T18:00:00",
+  "tags": "중요,보고서,마감"
+}
+
+###
+
+# 3. 개인 Todo 생성 (보통 우선순위, 태그 포함)
+POST http://localhost:5248/api/todo
+Content-Type: application/json
+
+{
+  "title": "헬스장 등록하기",
+  "description": "새로운 헬스장에 등록하고 운동 계획 세우기",
+  "category": 4,
+  "priority": 2,
+  "dueDate": "2025-10-30T12:00:00",
+  "tags": "건강,운동,새시작"
+}
+
+###
+
+# 4. 교육 Todo 생성 (낮은 우선순위)
+POST http://localhost:5248/api/todo
+Content-Type: application/json
+
+{
+  "title": "React 강의 듣기",
+  "description": "온라인 React 강의 완주하기",
+  "category": 5,
+  "priority": 1,
+  "tags": "학습,프론트엔드,React"
+}
+
+###
+
+# 5. 쇼핑 Todo 생성 (마감일 없음)
+POST http://localhost:5248/api/todo
+Content-Type: application/json
+
+{
+  "title": "겨울 옷 쇼핑",
+  "description": "겨울철 옷과 신발 구매하기",
+  "category": 3,
+  "priority": 1,
+  "tags": "쇼핑,겨울,옷"
+}
+
+###
+
+# 6. 검색 및 필터링 테스트 - 업무 카테고리만 조회
+GET http://localhost:5248/api/todo?category=1
+Accept: application/json
+
+###
+
+# 7. 검색 및 필터링 테스트 - 높은 우선순위만 조회
+GET http://localhost:5248/api/todo?priority=3
+Accept: application/json
+
+###
+
+# 8. 검색 및 필터링 테스트 - 완료되지 않은 Todo만 조회
+GET http://localhost:5248/api/todo?isCompleted=false
+Accept: application/json
+
+###
+
+# 9. 검색 및 필터링 테스트 - 제목에 "보고서"가 포함된 Todo 조회
+GET http://localhost:5248/api/todo?searchTerm=보고서
+Accept: application/json
+
+###
+
+# 10. 검색 및 필터링 테스트 - 태그로 필터링 (중요 태그)
+GET http://localhost:5248/api/todo?tags=중요
+Accept: application/json
+
+###
+
+# 11. 검색 및 필터링 테스트 - 복합 필터링 (업무 + 높은 우선순위)
+GET http://localhost:5248/api/todo?category=1&priority=3
+Accept: application/json
+
+###
+
+# 12. 검색 및 필터링 테스트 - 마감일 범위 필터링
+GET http://localhost:5248/api/todo?dueDateFrom=2025-10-20&dueDateTo=2025-10-31
+Accept: application/json
+
+###
+
+# 13. 고급 검색 API 테스트
+GET http://localhost:5248/api/todo/search?category=1&priority=3&isCompleted=false&searchTerm=프로젝트
+Accept: application/json
+
+###
+
+# 14. 통계 정보 조회
+GET http://localhost:5248/api/todo/stats
+Accept: application/json
+
+###
+
+# 15. 카테고리 목록 조회
+GET http://localhost:5248/api/todo/categories
+Accept: application/json
+
+###
+
+# 16. 우선순위 목록 조회
+GET http://localhost:5248/api/todo/priorities
+Accept: application/json
+
+###
+
+# 17. 특정 Todo 조회 (ID: 1)
+GET http://localhost:5248/api/todo/1
+Accept: application/json
+
+###
+
+# 18. Todo 수정 (모든 필드 업데이트)
+PUT http://localhost:5248/api/todo/1
+Content-Type: application/json
+
+{
+  "title": "프로젝트 보고서 작성 (수정됨)",
+  "description": "월간 프로젝트 진행상황 보고서 작성하기 - 긴급 업데이트",
+  "isCompleted": false,
+  "category": 1,
+  "priority": 3,
+  "dueDate": "2025-10-23T17:00:00",
+  "tags": "긴급,보고서,마감,수정"
+}
+
+###
+
+# 19. Todo 완료 상태 토글
+PATCH http://localhost:5248/api/todo/1/complete
+Accept: application/json
+
+###
+
+# 20. 완료된 Todo만 조회 (변경사항 확인)
+GET http://localhost:5248/api/todo?isCompleted=true
+Accept: application/json
+
+###
+
+# 21. 최종 통계 확인
+GET http://localhost:5248/api/todo/stats
+Accept: application/json
+
+###
+
+# 22. 예외 처리 테스트 - NotFound 예외
+GET http://localhost:5248/api/todo/test-exception?exceptionType=notfound
+Accept: application/json
+
+###
+
+# 23. 예외 처리 테스트 - Validation 예외
+GET http://localhost:5248/api/todo/test-exception?exceptionType=validation
+Accept: application/json
+
+###
+
+# 24. 예외 처리 테스트 - Business Logic 예외
+GET http://localhost:5248/api/todo/test-exception?exceptionType=business
+Accept: application/json
+
+###
+
+# 25. 예외 처리 테스트 - Unauthorized 예외
+GET http://localhost:5248/api/todo/test-exception?exceptionType=unauthorized
+Accept: application/json
+
+###
+
+# 26. 예외 처리 테스트 - 일반 예외
+GET http://localhost:5248/api/todo/test-exception?exceptionType=general
+Accept: application/json
+
+###
+
+# 27. 존재하지 않는 Todo 조회 (NotFoundException 테스트)
+GET http://localhost:5248/api/todo/99999
+Accept: application/json

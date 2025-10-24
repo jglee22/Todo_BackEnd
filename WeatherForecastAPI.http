@@ -1,0 +1,22 @@
+### WeatherForecast API 테스트
+
+# 모든 날씨 예보 가져오기
+GET http://localhost:5248/api/weatherforecast
+Accept: application/json
+
+###
+
+# 특정 ID의 날씨 예보 가져오기
+GET http://localhost:5248/api/weatherforecast/1
+Accept: application/json
+
+###
+
+# 존재하지 않는 ID 테스트
+GET http://localhost:5248/api/weatherforecast/10
+Accept: application/json
+
+###
+
+# Swagger UI 확인
+GET http://localhost:5248/swagger

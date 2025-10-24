@@ -1,0 +1,92 @@
+### 인증 API 테스트
+
+# 1. 사용자 등록
+POST http://localhost:5248/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "password123",
+  "confirmPassword": "password123",
+  "firstName": "테스트",
+  "lastName": "사용자"
+}
+
+###
+
+# 2. 사용자 로그인
+POST http://localhost:5248/api/auth/login
+Content-Type: application/json
+
+{
+  "usernameOrEmail": "testuser",
+  "password": "password123"
+}
+
+###
+
+# 3. 프로필 조회 (인증 필요)
+GET http://localhost:5248/api/auth/profile
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+# 4. 토큰 유효성 검증 (인증 필요)
+GET http://localhost:5248/api/auth/validate
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+# 5. 인증된 Todo 조회 (인증 필요)
+GET http://localhost:5248/api/todo
+Authorization: Bearer YOUR_TOKEN_HERE
+Accept: application/json
+
+###
+
+# 6. 인증 없이 Todo 조회 (401 에러 예상)
+GET http://localhost:5248/api/todo
+Accept: application/json
+
+###
+
+# 7. 잘못된 토큰으로 Todo 조회 (401 에러 예상)
+GET http://localhost:5248/api/todo
+Authorization: Bearer invalid_token_here
+Accept: application/json
+
+###
+
+# 8. 중복 사용자명으로 등록 시도 (409 에러 예상)
+POST http://localhost:5248/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test2@example.com",
+  "password": "password123",
+  "confirmPassword": "password123"
+}
+
+###
+
+# 9. 잘못된 비밀번호로 로그인 시도 (401 에러 예상)
+POST http://localhost:5248/api/auth/login
+Content-Type: application/json
+
+{
+  "usernameOrEmail": "testuser",
+  "password": "wrongpassword"
+}
+
+###
+
+# 10. 존재하지 않는 사용자로 로그인 시도 (401 에러 예상)
+POST http://localhost:5248/api/auth/login
+Content-Type: application/json
+
+{
+  "usernameOrEmail": "nonexistent",
+  "password": "password123"
+}
